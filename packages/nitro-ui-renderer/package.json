@@ -35,8 +35,8 @@
       "default": "./src/hybrids.ts"
     },
     "./testing": {
-      "types": "./src/contexts/RendererContext.ts",
-      "default": "./src/contexts/RendererContext.ts"
+      "types": "./src/testing.ts",
+      "default": "./src/testing.ts"
     },
     "./package.json": "./package.json"
   },
