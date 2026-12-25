@@ -29,7 +29,10 @@ export class MountedTree extends Component<MountedTreeProps> {
   // React sets this on every class component instance.
   private declare readonly _reactInternals: Fiber
 
-  /** Reads the tree of the last commit. The result is a snapshot, so call it again after an update. */
+  /**
+   * Reads the tree of the last commit. The result is a snapshot, so call it again after an update.
+   * It leaves out views that React hides, such as the previous content of a suspended `Suspense`.
+   */
   getElements(): MountedElement[] {
     const fiber = findCurrentFiber(this, this._reactInternals)
     return fiber === undefined ? [] : readElements(fiber)
@@ -44,6 +47,7 @@ export class MountedTree extends Component<MountedTreeProps> {
 const HostRoot = 3
 const HostPortal = 4
 const HostComponent = 5
+const Offscreen = 22
 
 function readElements(parent: Fiber): MountedElement[] {
   const elements: MountedElement[] = []
@@ -71,7 +75,8 @@ function readElements(parent: Fiber): MountedElement[] {
         }
         list.children.push(cell)
         rowIndexes.set(cell, fiber.child?.memoizedProps.index ?? 0)
-      } else {
+      } else if (fiber.tag !== Offscreen || fiber.memoizedState === null) {
+        // An Offscreen fiber has state only while its children are hidden.
         visitSiblings(fiber.child)
       }
     }

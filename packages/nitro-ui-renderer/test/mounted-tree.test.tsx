@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { createRef, useState } from 'react'
+import { Suspense, createRef, use, useState } from 'react'
 import { FakeView, List, ListDataSource, Text, View, listView, mount } from './listHarness'
 import { MountedTree, type MountedElement } from '../src/testing'
 
@@ -83,5 +83,33 @@ test('has the bound cells of a List in data order', () => {
   // The native list recycles the second cell for the last row.
   list.requestCell(2, 3, second)
   expect(rowNames(tree.current?.getElements())).toEqual([['C'], ['D']])
+  app.unmount()
+})
+
+test('leaves out content that Suspense hides', async () => {
+  const app = mount()
+  const tree = createRef<MountedTree>()
+  const { promise, resolve } = Promise.withResolvers<string>()
+  function Name() {
+    return <Text>{use(promise)}</Text>
+  }
+  const labels = () => tree.current?.getElements().map((element) => element.props.children)
+  const content = (loadsName: boolean) => (
+    <MountedTree ref={tree}>
+      <Suspense fallback={<Text>Loading</Text>}>
+        <Text>Title</Text>
+        {loadsName && <Name />}
+      </Suspense>
+    </MountedTree>
+  )
+  app.render(content(false))
+  expect(labels()).toEqual(['Title'])
+  app.render(content(true))
+  expect(labels()).toEqual(['Loading'])
+
+  resolve('Ada')
+  await promise
+  app.render(content(true))
+  expect(labels()).toEqual(['Title', 'Ada'])
   app.unmount()
 })
