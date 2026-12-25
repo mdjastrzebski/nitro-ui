@@ -17,6 +17,7 @@ target_sources(NitroUIDev PRIVATE
   "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JCallback_void_std__string.cpp"
   "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JHybridDevBundlesSpec.cpp"
   "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JHybridDevErrorsSpec.cpp"
+  "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JHybridDevInputSpec.cpp"
   "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JHybridDevLoadingViewSpec.cpp"
   "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JHybridDevMenuSpec.cpp"
   "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JHybridDevToastSpec.cpp"

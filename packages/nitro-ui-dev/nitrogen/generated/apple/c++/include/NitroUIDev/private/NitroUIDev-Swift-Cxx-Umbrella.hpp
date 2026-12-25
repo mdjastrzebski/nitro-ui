@@ -41,6 +41,8 @@
 #include <NitroModules/Callback.hpp>
 #include <NitroModules/Result.hpp>
 #include <NitroUIDev/private/HybridDevErrorsSpec_cxx-Swift.hpp>
+#include <NitroUIDev/private/HybridDevInputSpec_cxx-Swift.hpp>
+#include <NitroModules/Promise.hpp>
 #include <NitroUIDev/private/HybridDevLoadingViewSpec_cxx-Swift.hpp>
 #include <NitroUIDev/private/HybridDevMenuSpec_cxx-Swift.hpp>
 #include <NitroUIDev/private/HybridDevToastSpec_cxx-Swift.hpp>

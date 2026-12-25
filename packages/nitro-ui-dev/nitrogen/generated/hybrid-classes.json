@@ -29,6 +29,20 @@
         "language": "swift"
       }
     },
+    "DevInput": {
+      "android": {
+        "implementation": {
+          "className": "HybridDevInput"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridDevInput"
+        },
+        "language": "swift"
+      }
+    },
     "DevLoadingView": {
       "android": {
         "implementation": {

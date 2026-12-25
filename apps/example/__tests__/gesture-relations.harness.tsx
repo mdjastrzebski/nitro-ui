@@ -14,9 +14,8 @@ import {
 } from 'nitro-ui-renderer'
 
 // Gesture relations compare `other` with a scroll view's `panGestureRecognizer` using `===`, so reading it has to
-// give the same JavaScript object every time, on both platforms. The harness cannot drive touches, so these tests do
-// not cover the native side passing `other` to a relation during a touch. GestureRelationsTest covers the Android
-// touch handling in Kotlin, and UIKit runs it on iOS.
+// give the same JavaScript object every time, on both platforms. The native side passing `other` to a relation during a
+// touch is covered in touch-input.harness.tsx. GestureRelationsTest covers the Android touch handling in Kotlin.
 
 async function renderScrollView() {
   const scrollView = createRef<ScrollViewRef>()

@@ -11,6 +11,7 @@
 #include <NitroModules/Callback.hpp>
 #include <NitroModules/SwiftResult.hpp>
 #include <NitroUIDev/private/HybridDevErrorsSpecSwift.hpp>
+#include <NitroUIDev/private/HybridDevInputSpecSwift.hpp>
 #include <NitroUIDev/private/HybridDevLoadingViewSpecSwift.hpp>
 #include <NitroUIDev/private/HybridDevMenuSpecSwift.hpp>
 #include <NitroUIDev/private/HybridDevToastSpecSwift.hpp>
@@ -79,6 +80,16 @@ namespace margelo::nitro::dev::swift_bridge {
   void* NON_NULL get_std__shared_ptr_margelo__nitro__dev__HybridDevErrorsSpec_(const std::shared_ptr<HybridObject>& value) {
     auto wrapper = std::dynamic_pointer_cast<margelo::nitro::dev::HybridDevErrorsSpecSwift>(value);
     if (!wrapper) throw std::runtime_error("HybridDevErrorsSpec is not implemented in Swift");
+    return wrapper->getSwiftPart().toUnsafe();
+  }
+
+  std__shared_ptr_margelo__nitro__dev__HybridDevInputSpec_ create_std__shared_ptr_margelo__nitro__dev__HybridDevInputSpec_(void* NON_NULL pointer) {
+    return std::make_shared<margelo::nitro::dev::HybridDevInputSpecSwift>(::NitroUIDev::HybridDevInputSpec_cxx::fromUnsafe(pointer));
+  }
+
+  void* NON_NULL get_std__shared_ptr_margelo__nitro__dev__HybridDevInputSpec_(const std::shared_ptr<HybridObject>& value) {
+    auto wrapper = std::dynamic_pointer_cast<margelo::nitro::dev::HybridDevInputSpecSwift>(value);
+    if (!wrapper) throw std::runtime_error("HybridDevInputSpec is not implemented in Swift");
     return wrapper->getSwiftPart().toUnsafe();
   }
 

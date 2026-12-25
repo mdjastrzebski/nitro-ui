@@ -83,5 +83,21 @@ Failure stack traces map back to your source files. Errors thrown from timers, a
 - `fn` and `spyOn`. Spies are restored after each test.
 - `render(element)` renders into the app's window and resolves after React commits. It returns `rerender` and `unmount`. The harness unmounts after each test.
 - `waitFor(callback, { timeout, interval })` retries until the callback stops throwing.
+- `tap(target)` and `drag(target, { x, y })` send touches to the app's window. The target is a view, such as a ref's value, or a point in the window. Native hit testing decides which view gets the touch, so gesture recognizers, scroll views and text inputs respond as they do to a finger.
+- `typeText(text)` and `deleteText()` edit the focused input, so `tap` one first. They run the same callbacks as the keyboard, but not autocorrection.
+
+```tsx
+it('submits the name', async () => {
+  const input = createRef<TextInputRef>()
+  const onChange = fn()
+  await render(<TextInput ref={input} onTextChanged={({ text }) => onChange(text)} />)
+  if (input.current === null) throw new Error('The input did not mount.')
+  await tap(input.current)
+  await typeText('Ada')
+  expect(onChange).toHaveBeenLastCalledWith('Ada')
+})
+```
+
+On iOS, touches use private UIKit methods. They are compiled into Debug builds only.
 
 Snapshots and module mocking are not supported.

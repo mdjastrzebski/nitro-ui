@@ -1,5 +1,6 @@
 export { DevBundles } from './specs/DevBundles.nitro'
 export { DevErrors } from './specs/DevErrors.nitro'
+export { DevInput } from './specs/DevInput.nitro'
 export { DevLoadingView } from './specs/DevLoadingView.nitro'
 export { DevMenu } from './specs/DevMenu.nitro'
 export { DevToast } from './specs/DevToast.nitro'
