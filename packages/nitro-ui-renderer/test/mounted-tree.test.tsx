@@ -80,7 +80,6 @@ test('has the bound cells of a List in data order', () => {
   expect(elements?.[0]?.children.map((cell) => [cell.type, cell.view])).toEqual([['ListCell', second], ['ListCell', first]])
   expect(rowNames(elements)).toEqual([['A'], ['C']])
 
-  // The native list recycles the second cell for the last row.
   list.requestCell(2, 3, second)
   expect(rowNames(tree.current?.getElements())).toEqual([['C'], ['D']])
   app.unmount()
